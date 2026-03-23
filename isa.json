@@ -1,0 +1,144 @@
+{
+    "instructions":{
+        "ADD":{
+            "opcode":"000",
+            "format":["reg","reg", "0"],
+            "pseudo": false
+        },
+        "ADDI":{
+            "opcode":"000",
+            "format":["reg","immediate", "001"],
+            "pseudo": false
+        },
+        "SUB":{
+            "opcode":"001",
+            "format":["reg","reg", "0"],
+            "pseudo": false
+        },
+        "SUBI":{
+            "opcode":"001",
+            "format":["reg","immediate", "001"],
+            "pseudo": false
+        },
+        "AND":{
+            "opcode":"010",
+            "format":["reg","reg", "0"],
+            "pseudo": false
+        },
+        "ANDI":{
+            "opcode":"010",
+            "format":["reg","immediate", "001"],
+            "pseudo": false
+        },
+        "OR":{
+            "opcode":"011",
+            "format":["reg","reg", "0"],
+            "pseudo": false
+        },
+        "ORI":{
+            "opcode":"011",
+            "format":["reg","immediate", "001"],
+            "pseudo": false
+        },
+        "XOR":{
+            "opcode":"100",
+            "format":["reg","reg", "0"],
+            "pseudo": false
+        },
+        "XORI":{
+            "opcode":"100",
+            "format":["reg","immediate", "001"],
+            "pseudo": false
+        },
+        "CMP":{
+            "opcode":"101",
+            "format":["reg","reg", "0"],
+            "pseudo": false
+        },
+        "CMPI":{
+            "opcode":"101",
+            "format":["reg","immediate", "001"],
+            "pseudo": false
+        },
+        "LOAD":{
+            "opcode":"111",
+            "format":["reg","adress", "000"],
+            "pseudo": false
+        },
+        "LOADI":{
+            "opcode":"111",
+            "format":["reg","immediate", "001"],
+            "pseudo": false
+        },
+        "STORE":{
+            "opcode":"111",
+            "format":["reg","adress", "010"],
+            "pseudo": false
+        },
+        "HALT":{
+            "opcode":"111",
+            "format":["00100"],
+            "pseudo": false
+        },
+        "JMP":{
+            "opcode":"110",
+            "format": ["condition","adress","0"],
+            "pseudo": false
+        },
+        "JMPR":{
+            "opcode":"110",
+            "format": ["condition","relative", "1"],
+            "pseudo": false
+        },
+        "WORD":{
+            "opcode":"",
+            "format": ["immediate"],
+            "pseudo": false 
+        },
+        "MUL":{
+            "opcode":"",
+            "format": ["reg", "reg"],
+            "pseudo": true
+        },
+        "MULI":{
+            "opcode":"",
+            "format": ["reg", "immediate"],
+            "pseudo": true
+        },
+        "DIV":{
+            "opcode":"",
+            "format": ["reg", "reg"],
+            "pseudo": true
+        },
+        "DIVI":{
+            "opcode":"",
+            "format": ["reg", "immediate"],
+            "pseudo": true
+        },
+        "MOV":{
+            "opcode":"",
+            "format": ["reg", "reg"],
+            "pseudo": true
+        }
+
+    },
+    "registers":{
+        "R0":"00",
+        "R1":"01",
+        "R2":"10",
+        "R3":"11"
+    },
+    "conditions":{
+        "":"0000",
+        "Z":"0001",
+        "NZ":"0010",
+        "P":"0011",
+        "NP":"0100",
+        "N":"0101",
+        "NN":"0110",
+        "O":"0111",
+        "NO":"1000",
+        "C":"1001",
+        "NC":"1010"
+    }
+}
