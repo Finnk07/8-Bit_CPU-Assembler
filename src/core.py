@@ -1,7 +1,6 @@
-import encoder
+from src import encoder
 import os 
-import exceptions
-import argparse
+from src import exceptions
 
 def main(input_file, output_file):
     
@@ -33,6 +32,7 @@ def main(input_file, output_file):
         for hex_line in hex_code:
             hex_file.write(hex_line+"\n" )
 
+    print(machine_code)
     print(f"✓ Assembled successfully -> {output_file}")
 
 

@@ -3,14 +3,14 @@ class ParserException(Exception):
     def __init__(self, message, line):
         self.line = line
         self.message = message
-        super().__init__(f"(Line {line+1}) {message}")
+        super().__init__(f"(Line {line}) {message}")
     
 class EncoderException(Exception):
 
     def __init__(self, message, line):
         self.line = line
         self.message = message
-        super().__init__(f"{message} (Line {line+1})")
+        super().__init__(f"{message} (Line {line})")
 
 class AssemblerException(Exception):
 

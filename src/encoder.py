@@ -1,6 +1,6 @@
-import parser
+from src import parser
 import json
-import exceptions
+from src import exceptions
 
 
 with open("isa.json") as file:

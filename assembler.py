@@ -1,6 +1,5 @@
 import argparse
-import core
-import os
+from src import core
 
 def main():
     parser = argparse.ArgumentParser(description= "8-Bit CPU Assembler")

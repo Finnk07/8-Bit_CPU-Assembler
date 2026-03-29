@@ -1,16 +1,21 @@
-import exceptions
+from src import exceptions
+import json
 
+with open("isa.json") as file:
+    isa = json.load(file)
+
+registers = isa["registers"]
 current_adress = 0
 current_line = 0
 
 
 def parse_file(filename):
-    #try:
+    try:
         with open(filename) as file:
             lines = file.readlines()
             return parse_line(lines)
-    #except Exception as e:
-        #print("Parsing error:", e)
+    except Exception as e:
+        print("Parsing error:", e)
 
 
 def parse_line(lines):
@@ -41,17 +46,21 @@ def parse_line(lines):
             
             current_adress = current_adress + instruction_size(parse_instruction(line.split())["arg"])
             current_line = current_line +1
+        else:
+            current_line = current_line +1 
 
     return {"program": program, "labels": labels}  
         
+
 def instruction_size(arg):  
     if len(arg) <2:
         return 1
     else:
-        if arg[1].isdigit():
+        if arg[1] not in registers:
             return 2
         else:
             return 1
+
 
 def parse_label(line):
     name = line.replace(":", "")
@@ -69,13 +78,14 @@ def parse_instruction(token):
         instruction = {
             "op": opcode,
             "arg":arguments,
-            "line": current_line,
+            "line": current_line +1,
             "adress": current_adress
         }
     else: 
         raise exceptions.ParserException(f"{len(arguments)} Arguments given, but 2 expected", current_line)
 
     return instruction
+
 
 if __name__ == "__main__":
     result = parse_file("input/test.asm")

@@ -5,7 +5,9 @@ ADDI R1 1
 CMP R0 R1
 JMP NN loop
 STORE R0 ergebnis
-HALT
+
 x: WORD 10
 y: WORD 1
 ergebnis: WORD 0
+
+HALT
