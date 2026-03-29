@@ -32,7 +32,6 @@ def main(input_file, output_file):
         for hex_line in hex_code:
             hex_file.write(hex_line+"\n" )
 
-    print(machine_code)
     print(f"✓ Assembled successfully -> {output_file}")
 
 

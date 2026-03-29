@@ -27,8 +27,7 @@ def encode_program(file):
             if inst_bin != "":
                 machine_code.append(inst_bin)
             if following_bin != "":
-                machine_code.append(following_bin)
-
+                machine_code.append(following_bin)        
     except Exception as e:
         print("Encoding error:", e)
 
