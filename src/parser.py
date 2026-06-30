@@ -88,6 +88,6 @@ def parse_instruction(token):
 
 
 if __name__ == "__main__":
-    result = parse_file("input/test.asm")
+    result = parse_file(input("Type in file path"))
     print(result)
     

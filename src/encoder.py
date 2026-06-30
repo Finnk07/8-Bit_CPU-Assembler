@@ -2,7 +2,6 @@ from src import parser
 import json
 from src import exceptions
 
-
 with open("isa.json") as file:
     isa = json.load(file)
 
@@ -38,7 +37,7 @@ def encode_instruction(inst):
     line = inst["line"]
     op = inst["op"]
 
-    if op in instructions:
+    if op in instructions:    
         opcode = instructions[op]["opcode"]
     else:
         raise exceptions.EncoderException(f"Opcode {op} not defined", line)
@@ -50,22 +49,29 @@ def encode_instruction(inst):
     iteration_variable = 0
 
     for arg in format:
-        if arg == "reg":
-            inst_bin = inst_bin + encode_register(inst["arg"][iteration_variable], line)
-        elif arg == "adress":
-            if inst["arg"][iteration_variable].isdigit():
-                following_bin = following_bin + encode_adress(inst["arg"][iteration_variable], line)
-            else:
-                following_bin = following_bin + resolve_label(inst["arg"][iteration_variable], line)
-        elif arg == "condition":
-            inst_bin = inst_bin + encode_condition(inst["arg"][iteration_variable], line)
-        elif arg == "relative":
-            following_bin = following_bin + encode_relative(inst["arg"][iteration_variable], line, inst["adress"])
-        elif arg == "immediate":
-            following_bin = following_bin + encode_immediate(inst["arg"][iteration_variable], line)
-        elif arg.isdigit():
-            inst_bin = inst_bin + arg
-        
+
+        match arg:
+            case "reg": 
+                inst_bin = inst_bin + encode_register(inst["arg"][iteration_variable], line)
+            case "adress": 
+                if inst["arg"][iteration_variable].isdigit():
+                    following_bin = following_bin + encode_adress(inst["arg"][iteration_variable], line)
+                else:
+                    following_bin = following_bin + resolve_label(inst["arg"][iteration_variable], line)    
+            case "condition": 
+                inst_bin = inst_bin + encode_condition(inst["arg"][iteration_variable], line)
+            #case "relative":
+                #following_bin = following_bin + encode_relative(inst["arg"][iteration_variable], line, inst["adress"])
+            case "immediate":
+                following_bin = following_bin + encode_immediate(inst["arg"][iteration_variable], line)
+            case "immediate_or_labeladress":
+                try: 
+                    following_bin = following_bin + encode_immediate(int(inst["arg"][iteration_variable]), line)
+                except:
+                    following_bin = following_bin + resolve_label(inst["arg"][iteration_variable], line)
+            case arg if arg.isdigit():
+                inst_bin = inst_bin + arg
+
         iteration_variable = iteration_variable +1 
 
     return {"i_bin": inst_bin, "following": following_bin}
@@ -92,16 +98,15 @@ def encode_condition(condition, line):
     
 
 def encode_immediate(immediate, line):
-    if immediate.isdigit():
-        if -128 <= int(immediate) <= 127:
-            return bin(int(immediate))[2:].zfill(8)
-        else:
-            raise exceptions.EncoderException(f"Immediate {immediate} out of range", line)
-    else: 
-        raise exceptions.EncoderException(f"Wrong argument given (str {immediate} instead of int immediate)", line)
+    if 0 <= immediate <= 127:
+        return bin(immediate)[2:].zfill(8)
+    elif -128 <= immediate < 0:
+        return bin(immediate & 0xFF)[2:].zfill(8)
+    else:
+        raise exceptions.EncoderException(f"Immediate {immediate} out of range", line)
     
 
-def encode_relative(relative, line, current_adress):
+#def encode_relative(relative, line, current_adress):
     if relative.isdigit():
         if int(relative) + int(current_adress) <= 255:
             return bin(int(relative))[2:].zfill(8)

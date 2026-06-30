@@ -67,7 +67,7 @@
         },
         "LOADI":{
             "opcode":"111",
-            "format":["reg","immediate", "001"],
+            "format":["reg","immediate_or_labeladress", "001"],
             "pseudo": false
         },
         "STORE":{
@@ -85,9 +85,9 @@
             "format": ["condition","adress","0"],
             "pseudo": false
         },
-        "JMPR":{
+        "JMPI":{
             "opcode":"110",
-            "format": ["condition","relative", "1"],
+            "format": ["condition","adress", "1"],
             "pseudo": false
         },
         "WORD":{
@@ -95,11 +95,16 @@
             "format": ["immediate"],
             "pseudo": false 
         },
+        "JMPR":{
+            "opcode":"110",
+            "format": ["condition","relative"],
+            "pseudo": true
+        },
         "MUL":{
             "opcode":"",
             "format": ["reg", "reg"],
             "pseudo": true
-        },
+        }, 
         "MULI":{
             "opcode":"",
             "format": ["reg", "immediate"],
@@ -129,7 +134,7 @@
         "R3":"11"
     },
     "conditions":{
-        "":"0000",
+        "D":"0000",
         "Z":"0001",
         "NZ":"0010",
         "P":"0011",

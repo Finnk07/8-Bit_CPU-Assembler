@@ -1,0 +1,19 @@
+LOADI R3 100
+LOAD R0 x
+LOAD R1 y
+start:
+ADD R0 R1
+CMPI R0 100
+JMP P ende
+
+LOADI R2 start
+STORE R2 temp
+JMPI D temp
+
+ende: 
+STORE R0 30
+HALT
+
+x: WORD 10
+y: WORD 20 
+temp: WORD 0
